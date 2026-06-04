@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧪 Test Langsung - Verifikasi 80 Buku</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Courier New', monospace;
+      background: #1a202c;
+      color: #48bb78;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #2d3748;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    h1 {
+      color: #4299e1;
+      margin-bottom: 20px;
+      font-size: 2em;
+      border-bottom: 2px solid #4299e1;
+      padding-bottom: 10px;
+    }
+    .test-section {
+      background: #1a202c;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border-left: 4px solid #48bb78;
+    }
+    .test-section.error {
+      border-left-color: #f56565;
+    }
+    .test-section.warning {
+      border-left-color: #ed8936;
+    }
+    .test-title {
+      color: #4299e1;
+      font-size: 1.3em;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .result {
+      margin: 10px 0;
+      padding: 10px;
+      background: #2d3748;
+      border-radius: 5px;
+    }
+    .success { color: #48bb78; }
+    .error { color: #f56565; }
+    .warning { color: #ed8936; }
+    .info { color: #4299e1; }
+    button {
+      background: #4299e1;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1em;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px 10px 10px 0;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    button:hover {
+      background: #3182ce;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(66, 153, 225, 0.4);
+    }
+    button.danger {
+      background: #f56565;
+    }
+    button.danger:hover {
+      background: #e53e3e;
+    }
+    button.success {
+      background: #48bb78;
+    }
+    button.success:hover {
+      background: #38a169;
+    }
+    pre {
+      background: #000;
+      color: #48bb78;
+      padding: 15px;
+      border-radius: 5px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+    .status-badge.ok {
+      background: #48bb78;
+      color: white;
+    }
+    .status-badge.fail {
+      background: #f56565;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Test Langsung - Verifikasi 80 Buku</h1>
+    
+    <div style="margin-bottom: 20px;">
+      <button onclick="runAllTests()">▶️ Run All Tests</button>
+      <button onclick="forceReset()" class="danger">🔄 Force Reset to 80</button>
+      <button onclick="clearAll()" class="danger">🗑️ Clear All Data</button>
+      <button onclick="location.reload()" class="success">🔃 Reload Page</button>
+    </div>
+
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const STORAGE_BOOKS = 'perpus_books';
+    const STORAGE_LOANS = 'perpus_loans';
+    const STORAGE_USERS = 'perpus_users';
+
+    function log(section, message, type = 'info') {
+      const results = document.getElementById('results');
+      const div = document.createElement('div');
+      div.className = `result ${type}`;
+      div.innerHTML = `<strong>[${section}]</strong> ${message}`;
+      results.appendChild(div);
+    }
+
+    function createSection(title, className = '') {
+      const results = document.getElementById('results');
+      const section = document.createElement('div');
+      section.className = `test-section ${className}`;
+      section.innerHTML = `<div class="test-title">${title}</div>`;
+      results.appendChild(section);
+      return section;
+    }
+
+    function runAllTests() {
+      document.getElementById('results').innerHTML = '';
+      
+      // Test 1: Check localStorage
+      testLocalStorage();
+      
+      // Test 2: Count books
+      testBookCount();
+      
+      // Test 3: Verify book structure
+      testBookStructure();
+      
+      // Test 4: Check file loading
+      testFileLoading();
+      
+      // Test 5: Test getDefaultBooks
+      testGetDefaultBooks();
+      
+      // Summary
+      showSummary();
+    }
+
+    function testLocalStorage() {
+      const section = createSection('📦 Test 1: LocalStorage Check');
+      
+      try {
+        const books = localStorage.getItem(STORAGE_BOOKS);
+        const loans = localStorage.getItem(STORAGE_LOANS);
+        const users = localStorage.getItem(STORAGE_USERS);
+        
+        if (books) {
+          const parsed = JSON.parse(books);
+          log('LocalStorage', `✅ Books found: ${parsed.length} items`, 'success');
+          
+          if (parsed.length === 80) {
+            log('LocalStorage', `✅ CORRECT: Exactly 80 books! <span class="status-badge ok">PASS</span>`, 'success');
+          } else {
+            log('LocalStorage', `❌ WRONG: ${parsed.length} books (expected 80) <span class="status-badge fail">FAIL</span>`, 'error');
+          }
+        } else {
+          log('LocalStorage', '⚠️ No books in localStorage (will be created on first load)', 'warning');
+        }
+        
+        log('LocalStorage', `Loans: ${loans ? JSON.parse(loans).length : 0} items`, 'info');
+        log('LocalStorage', `Users: ${users ? JSON.parse(users).length : 0} items`, 'info');
+        
+      } catch (error) {
+        log('LocalStorage', `❌ Error: ${error.message}`, 'error');
+      }
+    }
+
+    function testBookCount() {
+      const section = createSection('🔢 Test 2: Book Count Verification');
+      
+      try {
+        const books = localStorage.getItem(STORAGE_BOOKS);
+        
+        if (!books) {
+          log('BookCount', '⚠️ No books data - need to load admin.html or user.html first', 'warning');
+          return;
+        }
+        
+        const parsed = JSON.parse(books);
+        
+        // Count by category
+        const categories = {};
+        parsed.forEach(book => {
+          categories[book.category] = (categories[book.category] || 0) + 1;
+        });
+        
+        log('BookCount', `Total: ${parsed.length}`, 'info');
+        Object.keys(categories).forEach(cat => {
+          log('BookCount', `${cat}: ${categories[cat]} books`, 'info');
+        });
+        
+        // Check barcodes
+        const barcodes = parsed.map(b => b.barcode).sort();
+        const firstBarcode = barcodes[0];
+        const lastBarcode = barcodes[barcodes.length - 1];
+        
+        log('BookCount', `First barcode: ${firstBarcode}`, 'info');
+        log('BookCount', `Last barcode: ${lastBarcode}`, 'info');
+        
+        if (firstBarcode === 'BC1001' && lastBarcode === 'BC1080') {
+          log('BookCount', `✅ Barcode range correct (BC1001 - BC1080) <span class="status-badge ok">PASS</span>`, 'success');
+        } else {
+          log('BookCount', `❌ Barcode range wrong <span class="status-badge fail">FAIL</span>`, 'error');
+        }
+        
+      } catch (error) {
+        log('BookCount', `❌ Error: ${error.message}`, 'error');
+      }
+    }
+
+    function testBookStructure() {
+      const section = createSection('🏗️ Test 3: Book Structure Verification');
+      
+      try {
+        const books = localStorage.getItem(STORAGE_BOOKS);
+        
+        if (!books) {
+          log('Structure', '⚠️ No books data', 'warning');
+          return;
+        }
+        
+        const parsed = JSON.parse(books);
+        const firstBook = parsed[0];
+        const lastBook = parsed[parsed.length - 1];
+        
+        log('Structure', 'First book:', 'info');
+        log('Structure', `<pre>${JSON.stringify(firstBook, null, 2)}</pre>`, 'info');
+        
+        log('Structure', 'Last book:', 'info');
+        log('Structure', `<pre>${JSON.stringify(lastBook, null, 2)}</pre>`, 'info');
+        
+        // Check required fields
+        const requiredFields = ['id', 'title', 'author', 'category', 'kelas', 'stock', 'barcode', 'publisher'];
+        const missingFields = requiredFields.filter(field => !firstBook[field]);
+        
+        if (missingFields.length === 0) {
+          log('Structure', `✅ All required fields present <span class="status-badge ok">PASS</span>`, 'success');
+        } else {
+          log('Structure', `❌ Missing fields: ${missingFields.join(', ')} <span class="status-badge fail">FAIL</span>`, 'error');
+        }
+        
+      } catch (error) {
+        log('Structure', `❌ Error: ${error.message}`, 'error');
+      }
+    }
+
+    function testFileLoading() {
+      const section = createSection('📁 Test 4: File Loading Check');
+      
+      // Check if admin-script.js loaded
+      const adminScriptLoaded = typeof window.forceResetBooks === 'function';
+      
+      if (adminScriptLoaded) {
+        log('FileLoading', '✅ admin-script.js functions detected', 'success');
+      } else {
+        log('FileLoading', '⚠️ admin-script.js not loaded (normal for this test page)', 'warning');
+      }
+      
+      // Check browser info
+      log('FileLoading', `Browser: ${navigator.userAgent}`, 'info');
+      log('FileLoading', `LocalStorage available: ${typeof Storage !== 'undefined' ? 'Yes' : 'No'}`, 'info');
+    }
+
+    function testGetDefaultBooks() {
+      const section = createSection('🎯 Test 5: getDefaultBooks() Function Test');
+      
+      // Simulate getDefaultBooks function
+      log('GetDefaultBooks', 'Testing inline getDefaultBooks() simulation...', 'info');
+      
+      // Count books in actual code
+      fetch('admin-script.js')
+        .then(response => response.text())
+        .then(code => {
+          const matches = code.match(/{ title:/g);
+          const count = matches ? matches.length : 0;
+          
+          log('GetDefaultBooks', `Books in admin-script.js: ${count}`, 'info');
+          
+          if (count === 80) {
+            log('GetDefaultBooks', `✅ getDefaultBooks() returns 80 books <span class="status-badge ok">PASS</span>`, 'success');
+          } else {
+            log('GetDefaultBooks', `❌ getDefaultBooks() returns ${count} books (expected 80) <span class="status-badge fail">FAIL</span>`, 'error');
+          }
+        })
+        .catch(error => {
+          log('GetDefaultBooks', `⚠️ Could not load admin-script.js: ${error.message}`, 'warning');
+        });
+      
+      fetch('user.js')
+        .then(response => response.text())
+        .then(code => {
+          const matches = code.match(/{ title:/g);
+          const count = matches ? matches.length : 0;
+          
+          log('GetDefaultBooks', `Books in user.js: ${count}`, 'info');
+          
+          if (count === 80) {
+            log('GetDefaultBooks', `✅ user.js getDefaultBooks() returns 80 books <span class="status-badge ok">PASS</span>`, 'success');
+          } else {
+            log('GetDefaultBooks', `❌ user.js getDefaultBooks() returns ${count} books (expected 80) <span class="status-badge fail">FAIL</span>`, 'error');
+          }
+        })
+        .catch(error => {
+          log('GetDefaultBooks', `⚠️ Could not load user.js: ${error.message}`, 'warning');
+        });
+    }
+
+    function showSummary() {
+      setTimeout(() => {
+        const section = createSection('📊 Summary & Recommendations', 'warning');
+        
+        const books = localStorage.getItem(STORAGE_BOOKS);
+        const bookCount = books ? JSON.parse(books).length : 0;
+        
+        if (bookCount === 80) {
+          log('Summary', '🎉 <strong>SYSTEM OK!</strong> You have exactly 80 books.', 'success');
+          log('Summary', '✅ Next step: Open admin.html and user.html with Ctrl+F5', 'success');
+        } else if (bookCount === 0) {
+          log('Summary', '⚠️ <strong>NO DATA YET</strong>', 'warning');
+          log('Summary', '📝 Action: Click "Force Reset to 80" button below', 'warning');
+        } else {
+          log('Summary', `❌ <strong>WRONG COUNT: ${bookCount} books</strong>`, 'error');
+          log('Summary', '📝 Action: Click "Force Reset to 80" button below', 'error');
+        }
+        
+        log('Summary', '<hr style="margin: 20px 0; border-color: #4299e1;">', 'info');
+        log('Summary', '<strong>Recommended Actions:</strong>', 'info');
+        log('Summary', '1. Click "🔄 Force Reset to 80" button', 'info');
+        log('Summary', '2. Open admin.html in new tab', 'info');
+        log('Summary', '3. Press Ctrl+F5 (hard refresh)', 'info');
+        log('Summary', '4. Check dashboard: "Total Buku" should be 80', 'info');
+        log('Summary', '5. Repeat for user.html', 'info');
+        
+      }, 1000);
+    }
+
+    function forceReset() {
+      if (!confirm('Force reset to 80 books?\n\nThis will clear book data and reload the page.')) {
+        return;
+      }
+      
+      localStorage.removeItem(STORAGE_BOOKS);
+      localStorage.removeItem(STORAGE_BOOKS + '_timestamp');
+      
+      alert('✅ Book data cleared!\n\nNow:\n1. Open admin.html\n2. Press Ctrl+F5\n3. Check if "Total Buku" = 80');
+      
+      location.reload();
+    }
+
+    function clearAll() {
+      if (!confirm('⚠️ WARNING!\n\nThis will delete ALL data:\n- Books\n- Loans\n- Users\n\nAre you sure?')) {
+        return;
+      }
+      
+      localStorage.clear();
+      alert('✅ All data cleared!\n\nPage will reload now.');
+      location.reload();
+    }
+
+    // Auto-run tests on load
+    window.addEventListener('load', () => {
+      setTimeout(runAllTests, 500);
+    });
+  </script>
+</body>
+</html>

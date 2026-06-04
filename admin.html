@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Perpustakaan</title>
+  <link rel="stylesheet" href="admin-style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <span class="header-icon">📚</span>
+      <div>
+        <h1>Admin Perpustakaan</h1>
+        <p>Sistem Manajemen Perpustakaan Digital</p>
+      </div>
+    </div>
+  </header>
+  <nav class="top-nav">
+    <a class="nav-item active" href="#"><span class="nav-icon">📊</span> Dashboard</a>
+    <a class="nav-item" href="#"><span class="nav-icon">➕</span> Kelola Buku</a>
+    <a class="nav-item" href="#"><span class="nav-icon">📚</span> Daftar Buku</a>
+    <a class="nav-item" href="#"><span class="nav-icon">🔄</span> Peminjaman</a>
+    <a class="nav-item" href="#"><span class="nav-icon">👥</span> Anggota</a>
+    <a class="nav-item" href="#"><span class="nav-icon">📄</span> Laporan</a>
+  </nav>
+
+  <main class="container">
+    <section class="stats-grid dashboard-cards">
+      <div class="stat-card blue">
+        <span class="stat-icon">📚</span>
+        <span class="stat-num" id="s-total-books">0</span>
+        <span class="stat-label">Total Buku</span>
+        <span class="stat-desc">Semua koleksi</span>
+      </div>
+      <div class="stat-card green">
+        <span class="stat-icon">📦</span>
+        <span class="stat-num" id="s-available-books">0</span>
+        <span class="stat-label">Tersedia</span>
+        <span class="stat-desc">Siap dipinjam</span>
+      </div>
+      <div class="stat-card orange">
+        <span class="stat-icon">🔄</span>
+        <span class="stat-num" id="s-borrowed-books">0</span>
+        <span class="stat-label">Dipinjam</span>
+        <span class="stat-desc">Sedang keluar</span>
+      </div>
+      <div class="stat-card red">
+        <span class="stat-icon">⚠️</span>
+        <span class="stat-num" id="s-late-books">0</span>
+        <span class="stat-label">Telat</span>
+        <span class="stat-desc">Perlu tindakan</span>
+      </div>
+      <div class="stat-card purple">
+        <span class="stat-icon">👤</span>
+        <span class="stat-num" id="s-active-users">0</span>
+        <span class="stat-label">Anggota</span>
+        <span class="stat-desc">Aktif</span>
+      </div>
+      <div class="stat-card pink">
+        <span class="stat-icon">📈</span>
+        <span class="stat-num" id="s-total-fines">Rp 0</span>
+        <span class="stat-label">Total Denda</span>
+        <span class="stat-desc">Akumulasi</span>
+      </div>
+    </section>
+
+    <section class="card quick-actions">
+      <h2 class="section-title">Quick Actions</h2>
+      <div class="actions-grid">
+        <button class="action-card btn-secondary" id="resetSampleButton" type="button">
+          <span class="action-icon">🔄</span>
+          <div class="action-label">
+            <span class="action-title">Reset Data Sample</span>
+            <span class="action-subtitle">Reset data buku sampel</span>
+          </div>
+        </button>
+        <button class="action-card btn-primary" id="addBookActionButton" type="button">
+          <span class="action-icon">+</span>
+          <div class="action-label">
+            <span class="action-title">Tambah Buku</span>
+            <span class="action-subtitle">Tambah koleksi baru</span>
+          </div>
+        </button>
+        <button class="action-card btn-secondary" id="addMemberButton" type="button">
+          <span class="action-icon">👤+</span>
+          <div class="action-label">
+            <span class="action-title">Tambah Anggota</span>
+            <span class="action-subtitle">Tambah pengguna baru</span>
+          </div>
+        </button>
+        <button class="action-card btn-secondary" id="exportReportButton" type="button">
+          <span class="action-icon">⬇️</span>
+          <div class="action-label">
+            <span class="action-title">Export Laporan</span>
+            <span class="action-subtitle">Unduh CSV laporan</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section class="dashboard-graphs">
+      <div class="graph-card">
+        <div class="graph-header">
+          <h2>Tren Peminjaman (7 Hari Terakhir)</h2>
+        </div>
+        <div class="graph-empty">Belum ada data buku</div>
+      </div>
+      <div class="graph-card">
+        <div class="graph-header">
+          <h2>Distribusi Kategori Buku</h2>
+        </div>
+        <div class="graph-empty">Belum ada data buku</div>
+      </div>
+    </section>
+
+    <section class="card control-grid">
+      <div class="control-card">
+        <h2 class="section-title">Kelola Buku</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="book-title">Judul Buku</label>
+            <input id="book-title" type="text" placeholder="Contoh: Matematika Kelas 10" />
+          </div>
+          <div class="form-group">
+            <label for="book-author">Penulis</label>
+            <input id="book-author" type="text" placeholder="Contoh: Rina Putri" />
+          </div>
+          <div class="form-group">
+            <label for="book-category">Kategori</label>
+            <select id="book-category">
+              <option value="Pelajaran">Pelajaran</option>
+              <option value="Cerita">Cerita</option>
+              <option value="Novel">Novel</option>
+              <option value="Bahasa">Bahasa</option>
+              <option value="Motivasi">Motivasi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="book-class">Kelas</label>
+            <select id="book-class">
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="book-stock">Stok</label>
+            <input id="book-stock" type="number" min="0" placeholder="Jumlah stok" />
+          </div>
+          <div class="form-group">
+            <label for="book-barcode">Barcode / Kode</label>
+            <input id="book-barcode" type="text" placeholder="Contoh: BC1001" />
+          </div>
+          <div class="form-group">
+            <label for="book-publisher">Penerbit</label>
+            <input id="book-publisher" type="text" placeholder="Contoh: Gramedia" />
+          </div>
+          <div class="form-group form-group-full">
+            <label for="book-description">Deskripsi</label>
+            <textarea id="book-description" rows="3" placeholder="Ringkasan singkat buku"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" id="saveBookButton">Simpan Buku</button>
+          <button class="btn-secondary" id="cancelEditButton" type="button">Batal</button>
+          <button class="btn-secondary" id="resetBooksButton" type="button" onclick="forceResetBooks()">🔄 Reset 80 Buku</button>
+        </div>
+      </div>
+
+      <div class="control-card scan-card">
+        <h2 class="section-title">Scan QR / Barcode</h2>
+        <div class="scan-actions">
+          <div class="form-group">
+            <label for="scan-borrower">Nama Peminjam</label>
+            <input id="scan-borrower" type="text" placeholder="Masukkan nama siswa" />
+          </div>
+          <div class="form-group">
+            <label for="scan-barcode">QR / Barcode buku</label>
+            <input id="scan-barcode" type="text" placeholder="Masukkan atau scan QR/barcode" />
+          </div>
+          <div class="scanner-buttons">
+            <button class="btn-primary small" id="startScanButton">Scan Kamera</button>
+            <button class="btn-secondary small" id="lookupBarcodeButton">Cari Buku</button>
+          </div>
+          <div class="toggle-row">
+            <label>
+              <input id="approvalMode" type="checkbox" />
+              Perlu approval peminjaman
+            </label>
+          </div>
+        </div>
+        <div class="camera-panel hidden" id="cameraPanel">
+          <div class="camera-frame">
+            <video id="scannerVideo" autoplay muted playsinline></video>
+            <div class="scan-overlay">
+              <span>Tempatkan barcode di dalam kotak</span>
+            </div>
+          </div>
+          <p class="camera-note">Kamera diaktifkan untuk scanning cepat.</p>
+        </div>
+        <div class="scan-result hidden" id="scanResult">
+          <div class="scan-result-top">
+            <img id="scanBookImage" class="scan-book-image hidden" alt="Cover buku" />
+            <div>
+              <h3>Hasil Scan</h3>
+              <p id="scanBookInfo"></p>
+              <p id="scanStatusInfo"></p>
+            </div>
+          </div>
+          <button class="btn-primary" id="borrowReturnButton">Kembalikan / Pinjam</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card table-section">
+      <div class="table-header">
+        <div>
+          <h2 class="section-title">Daftar Buku</h2>
+          <p class="subtext">Kelola buku cepat dengan pencarian dan filter kelas.</p>
+        </div>
+        <div class="table-actions">
+          <button class="btn-primary small" id="addBookButton">+ Tambah Buku</button>
+        </div>
+      </div>
+      <div class="book-filters">
+        <input id="bookSearch" type="search" placeholder="Cari judul atau penulis" />
+        <select id="filterCategory">
+          <option value="">Semua kategori</option>
+          <option value="Pelajaran">Pelajaran</option>
+          <option value="Cerita">Cerita</option>
+          <option value="Novel">Novel</option>
+          <option value="Bahasa">Bahasa</option>
+          <option value="Motivasi">Motivasi</option>
+        </select>
+        <select id="filterClass">
+          <option value="">Semua kelas</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+          <option value="12">12</option>
+        </select>
+        <label class="small-toggle">
+          <input id="filterAvailableOnly" type="checkbox" />
+          Tersedia saja
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Judul</th>
+              <th>Barcode</th>
+              <th>Stok</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="booksTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card table-section">
+      <div class="table-header">
+        <div>
+          <h2 class="section-title">Peminjaman & Pengembalian</h2>
+          <p class="subtext">Riwayat peminjaman, status, dan denda otomatis.</p>
+        </div>
+        <button class="btn-primary small" id="exportButton">Export Laporan JSON</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Peminjam</th>
+              <th>Judul Buku</th>
+              <th>Tanggal Pinjam</th>
+              <th>Jatuh Tempo</th>
+              <th>Status</th>
+              <th>Denda</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="loansTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="admin-script.js?v=1.0.2"></script>
+</body>
+</html>

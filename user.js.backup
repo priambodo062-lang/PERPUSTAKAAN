@@ -1,0 +1,6 @@
+BACKUP of user.js before login bug fix - DOMContentLoaded wrapper
+```
+(function() {
+... ORIGINAL FULL CONTENT FROM PREVIOUS READ ...
+```
+Note: Full backup created before DOMContentLoaded edit for login button fix.

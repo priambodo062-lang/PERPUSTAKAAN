@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔧 FIX SEKARANG - 80 Buku</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 2.5em;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 1.2em;
+    }
+    .step {
+      background: #f7fafc;
+      border-left: 5px solid #667eea;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+    .step-number {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 1.3em;
+      margin-right: 15px;
+    }
+    .step-title {
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .step-content {
+      color: #666;
+      line-height: 1.8;
+      margin-left: 55px;
+    }
+    .btn {
+      width: 100%;
+      padding: 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.3em;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 15px;
+      transition: all 0.3s;
+      text-align: center;
+    }
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+    .btn-success {
+      background: #48bb78;
+      color: white;
+    }
+    .btn-success:hover {
+      background: #38a169;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(72, 187, 120, 0.4);
+    }
+    .status {
+      background: #fff5e6;
+      border: 2px solid #ff9800;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .status.success {
+      background: #e6ffe6;
+      border-color: #48bb78;
+    }
+    .status-text {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #333;
+    }
+    .status-value {
+      font-size: 3em;
+      font-weight: bold;
+      color: #667eea;
+      margin: 10px 0;
+    }
+    .alert {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+    }
+    .alert-danger {
+      background: #f8d7da;
+      border-left-color: #dc3545;
+    }
+    .alert-success {
+      background: #d4edda;
+      border-left-color: #28a745;
+    }
+    .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .link-btn {
+      padding: 15px;
+      background: #f7fafc;
+      border: 2px solid #667eea;
+      color: #667eea;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+      font-size: 1.1em;
+    }
+    .link-btn:hover {
+      background: #667eea;
+      color: white;
+      transform: translateY(-2px);
+    }
+    .progress {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+    .progress.show {
+      display: block;
+    }
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔧 FIX SEKARANG</h1>
+    <p class="subtitle">Solusi Otomatis untuk Masalah "Masih Sama"</p>
+
+    <div class="status" id="statusBox">
+      <div class="status-text">Jumlah Buku Saat Ini:</div>
+      <div class="status-value" id="bookCount">-</div>
+      <div id="statusMessage">Memuat...</div>
+    </div>
+
+    <div id="alertBox"></div>
+
+    <div id="mainContent">
+      <button class="btn btn-primary" onclick="autoFix()">
+        🚀 AUTO FIX - Klik Ini Untuk Perbaiki Otomatis
+      </button>
+
+      <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-title">Clear Data Buku Lama</div>
+        <div class="step-content">
+          Menghapus data buku yang salah dari localStorage
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-title">Force Reload</div>
+        <div class="step-content">
+          Memuat ulang halaman untuk trigger loadBooks() yang akan membuat 80 buku baru
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-title">Clear Browser Cache</div>
+        <div class="step-content">
+          Tekan <strong>Ctrl + Shift + Delete</strong> → Clear "Cached images and files"
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-title">Buka Admin & User</div>
+        <div class="step-content">
+          Buka admin.html dan user.html dengan <strong>Ctrl + F5</strong> (hard refresh)
+        </div>
+      </div>
+    </div>
+
+    <div class="progress" id="progressBox">
+      <div class="spinner"></div>
+      <div id="progressText">Memproses...</div>
+    </div>
+
+    <div class="links">
+      <a href="admin.html" class="link-btn" target="_blank">📚 Buka Admin</a>
+      <a href="user.html" class="link-btn" target="_blank">👤 Buka User</a>
+      <a href="TEST_LANGSUNG.html" class="link-btn" target="_blank">🧪 Test Tool</a>
+      <a href="RESET_SYSTEM.html" class="link-btn" target="_blank">🔄 Reset Tool</a>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_BOOKS = 'perpus_books';
+
+    function showAlert(message, type = 'warning') {
+      const alertBox = document.getElementById('alertBox');
+      const className = type === 'success' ? 'alert-success' : type === 'danger' ? 'alert-danger' : '';
+      alertBox.innerHTML = `<div class="alert ${className}">${message}</div>`;
+    }
+
+    function checkStatus() {
+      try {
+        const books = localStorage.getItem(STORAGE_BOOKS);
+        const bookCount = books ? JSON.parse(books).length : 0;
+        
+        document.getElementById('bookCount').textContent = bookCount;
+        
+        const statusBox = document.getElementById('statusBox');
+        const statusMessage = document.getElementById('statusMessage');
+        
+        if (bookCount === 80) {
+          statusBox.className = 'status success';
+          statusMessage.innerHTML = '✅ <strong>SUDAH BENAR!</strong> Sistem memiliki 80 buku.';
+          showAlert('✅ <strong>Sistem sudah OK!</strong><br>Buka admin.html dan user.html dengan Ctrl+F5 untuk verifikasi.', 'success');
+        } else if (bookCount === 0) {
+          statusMessage.innerHTML = '⚠️ <strong>BELUM ADA DATA</strong> - Klik tombol AUTO FIX di bawah';
+          showAlert('⚠️ <strong>Belum ada data buku.</strong><br>Klik tombol "AUTO FIX" untuk membuat 80 buku.', 'warning');
+        } else {
+          statusMessage.innerHTML = `❌ <strong>SALAH!</strong> Seharusnya 80 buku, bukan ${bookCount}`;
+          showAlert(`❌ <strong>Jumlah buku salah: ${bookCount}</strong><br>Klik tombol "AUTO FIX" untuk memperbaiki.`, 'danger');
+        }
+      } catch (error) {
+        document.getElementById('statusMessage').innerHTML = '❌ Error: ' + error.message;
+        showAlert('❌ <strong>Error:</strong> ' + error.message, 'danger');
+      }
+    }
+
+    function autoFix() {
+      if (!confirm('🚀 AUTO FIX akan:\n\n1. Menghapus data buku lama\n2. Reload halaman (akan membuat 80 buku baru)\n\nSetelah itu Anda perlu:\n3. Clear browser cache (Ctrl+Shift+Delete)\n4. Buka admin.html dengan Ctrl+F5\n\nLanjutkan?')) {
+        return;
+      }
+
+      // Show progress
+      document.getElementById('mainContent').style.display = 'none';
+      document.getElementById('progressBox').classList.add('show');
+      document.getElementById('progressText').textContent = 'Step 1/2: Menghapus data lama...';
+
+      setTimeout(() => {
+        // Step 1: Clear old data
+        localStorage.removeItem(STORAGE_BOOKS);
+        localStorage.removeItem(STORAGE_BOOKS + '_timestamp');
+        
+        document.getElementById('progressText').textContent = 'Step 2/2: Reload halaman...';
+        
+        setTimeout(() => {
+          // Step 2: Reload
+          alert('✅ Data lama dihapus!\n\n📝 LANGKAH SELANJUTNYA:\n\n1. Halaman akan reload\n2. Tekan Ctrl+Shift+Delete untuk clear cache\n3. Pilih "Cached images and files"\n4. Klik "Clear data"\n5. Buka admin.html dengan Ctrl+F5\n6. Cek "Total Buku" harus = 80');
+          
+          location.reload();
+        }, 1000);
+      }, 1000);
+    }
+
+    // Auto-check on load
+    window.addEventListener('load', () => {
+      checkStatus();
+    });
+  </script>
+</body>
+</html>

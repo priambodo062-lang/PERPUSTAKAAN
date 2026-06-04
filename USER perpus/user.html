@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perpustakaan Siswa</title>
+  <link rel="stylesheet" href="user.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <span class="brand">Perpustakaan Sekolah</span>
+        <p class="subtitle">Temukan buku pelajaran, bacaan, dan referensi sekolah dengan mudah.</p>
+      </div>
+      <button id="logoutButton" class="button secondary hidden">Keluar</button>
+    </header>
+
+    <main>
+      <section id="authSection" class="card auth-card">
+        <div class="auth-tabs">
+          <button id="loginTab" class="tab active">Login</button>
+          <button id="registerTab" class="tab">Register</button>
+        </div>
+        <div id="loginForm" class="auth-form active">
+          <label>Nama pengguna
+            <input id="loginUsername" type="text" placeholder="Masukkan nama pengguna" />
+          </label>
+          <label>Password
+            <input id="loginPassword" type="password" placeholder="Masukkan password" />
+          </label>
+          <button id="loginButton" class="button primary">Masuk</button>
+          <p class="form-note">Belum punya akun? Klik Register.</p>
+        </div>
+        <div id="registerForm" class="auth-form">
+          <label>Nama pengguna
+            <input id="registerUsername" type="text" placeholder="Buat nama pengguna" />
+          </label>
+          <label>Password
+            <input id="registerPassword" type="password" placeholder="Buat password" />
+          </label>
+          <button id="registerButton" class="button primary">Daftar</button>
+          <p class="form-note">Sudah punya akun? Klik Login.</p>
+        </div>
+        <p id="authMessage" class="auth-message"></p>
+      </section>
+
+      <section id="appSection" class="hidden">
+        <section class="hero-card card">
+          <div class="hero-copy">
+            <span class="eyebrow">Perpustakaan Siswa</span>
+            <h1>Temukan buku baru, komik, dan bacaan sekolah.</h1>
+            <p>Jelajahi koleksi terbaru dengan cepat, lalu pinjam buku favorit tanpa ribet.</p>
+          </div>
+          <div class="hero-search">
+            <div class="search-group">
+              <input id="searchInput" type="search" placeholder="Cari judul buku, penulis..." />
+              <button id="searchClear" class="button secondary">Bersihkan</button>
+            </div>
+            <div class="category-tabs">
+              <button class="category-pill active" data-category="all">Lihat semua</button>
+              <button class="category-pill" data-category="new">Buku Baru</button>
+              <button class="category-pill" data-category="sastra">Buku Sastra</button>
+            </div>
+            <div class="quick-stats">
+              <div class="stat-card"><strong id="totalBooks">0</strong><span>Jumlah buku</span></div>
+              <div class="stat-card"><strong id="availableBooks">0</strong><span>Buku tersedia</span></div>
+              <div class="stat-card"><strong id="activeLoans">0</strong><span>Dipinjam</span></div>
+              <div class="stat-card"><strong id="lateLoans">0</strong><span>Telat</span></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="filter-buttons">
+          <button id="filterAll" class="filter-btn active" data-filter="all">Semua</button>
+          <button id="filterAvailable" class="filter-btn" data-filter="available">Tersedia</button>
+          <button id="filterBorrowed" class="filter-btn" data-filter="borrowed">Dipinjam</button>
+        </div>
+
+        <div class="content-grid">
+          <section class="card book-list-card">
+            <h2>Daftar Buku</h2>
+            <div id="bookList" class="book-list"></div>
+          </section>
+
+          <section class="card status-card">
+            <h2>Status Peminjaman</h2>
+            <h3>Riwayat Peminjaman</h3>
+            <div class="status-table-wrap">
+              <table id="statusTable">
+                <thead>
+                  <tr>
+                    <th>Judul Buku</th>
+                    <th>Tanggal Pinjam</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="statusTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="bookModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close">�</button>
+      <div class="modal-content">
+        <h3 id="modalTitle">Detail Buku</h3>
+        <p id="modalAuthor"></p>
+        <p id="modalDescription"></p>
+        <p><strong>Stok:</strong> <span id="modalStock"></span></p>
+        <p><strong>Kategori:</strong> <span id="modalCategory"></span></p>
+        <p><strong>Kelas:</strong> <span id="modalClass"></span></p>
+        <p><strong>Penerbit:</strong> <span id="modalPublisher"></span></p>
+        <button id="borrowButton" class="button primary">Pinjam Buku</button>
+        <p id="limitMessage" class="limit-message"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="user.js"></script>
+</body>
+</html>

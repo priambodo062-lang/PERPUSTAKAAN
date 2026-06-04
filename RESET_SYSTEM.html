@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔄 Reset Sistem Perpustakaan</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 2em;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 1.1em;
+    }
+    .status {
+      background: #f0f4ff;
+      border-left: 4px solid #667eea;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+    .status h3 {
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .status-item:last-child {
+      border-bottom: none;
+    }
+    .status-label {
+      font-weight: 600;
+      color: #333;
+    }
+    .status-value {
+      color: #667eea;
+      font-weight: bold;
+    }
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 15px;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    .btn-danger {
+      background: #f56565;
+      color: white;
+    }
+    .btn-danger:hover {
+      background: #e53e3e;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(245, 101, 101, 0.4);
+    }
+    .btn-success {
+      background: #48bb78;
+      color: white;
+    }
+    .btn-success:hover {
+      background: #38a169;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+    }
+    .log {
+      background: #1a202c;
+      color: #48bb78;
+      padding: 20px;
+      border-radius: 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+      max-height: 300px;
+      overflow-y: auto;
+      margin-top: 20px;
+      display: none;
+    }
+    .log.show {
+      display: block;
+    }
+    .log-line {
+      margin-bottom: 5px;
+    }
+    .warning {
+      background: #fff5e6;
+      border-left: 4px solid #ff9800;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      color: #e65100;
+    }
+    .links {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .link-btn {
+      flex: 1;
+      padding: 12px;
+      background: #f7fafc;
+      border: 2px solid #667eea;
+      color: #667eea;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    .link-btn:hover {
+      background: #667eea;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔄 Reset Sistem Perpustakaan</h1>
+    <p class="subtitle">Tool untuk reset dan verifikasi data perpustakaan</p>
+
+    <div class="status" id="statusBox">
+      <h3>📊 Status Saat Ini</h3>
+      <div class="status-item">
+        <span class="status-label">Jumlah Buku:</span>
+        <span class="status-value" id="bookCount">-</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Jumlah Peminjaman:</span>
+        <span class="status-value" id="loanCount">-</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Jumlah User:</span>
+        <span class="status-value" id="userCount">-</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Status:</span>
+        <span class="status-value" id="systemStatus">-</span>
+      </div>
+    </div>
+
+    <div class="warning">
+      ⚠️ <strong>Perhatian:</strong> Tombol "Clear All Data" akan menghapus semua data termasuk user dan peminjaman. Gunakan dengan hati-hati!
+    </div>
+
+    <button class="btn btn-primary" onclick="checkStatus()">🔍 Cek Status</button>
+    <button class="btn btn-success" onclick="resetTo80Books()">✅ Reset ke 80 Buku (Aman)</button>
+    <button class="btn btn-danger" onclick="clearAllData()">🗑️ Clear All Data (Hapus Semua)</button>
+
+    <div class="log" id="logBox"></div>
+
+    <div class="links">
+      <a href="admin.html" class="link-btn">📚 Buka Admin</a>
+      <a href="user.html" class="link-btn">👤 Buka User</a>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_BOOKS = 'perpus_books';
+    const STORAGE_LOANS = 'perpus_loans';
+    const STORAGE_USERS = 'perpus_users';
+
+    function log(message, type = 'info') {
+      const logBox = document.getElementById('logBox');
+      logBox.classList.add('show');
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      const timestamp = new Date().toLocaleTimeString();
+      const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : type === 'warning' ? '⚠️' : 'ℹ️';
+      line.textContent = `[${timestamp}] ${icon} ${message}`;
+      logBox.appendChild(line);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function checkStatus() {
+      log('Memeriksa status sistem...', 'info');
+      
+      try {
+        const books = JSON.parse(localStorage.getItem(STORAGE_BOOKS) || '[]');
+        const loans = JSON.parse(localStorage.getItem(STORAGE_LOANS) || '[]');
+        const users = JSON.parse(localStorage.getItem(STORAGE_USERS) || '[]');
+
+        document.getElementById('bookCount').textContent = books.length;
+        document.getElementById('loanCount').textContent = loans.length;
+        document.getElementById('userCount').textContent = users.length;
+
+        if (books.length === 80) {
+          document.getElementById('systemStatus').textContent = '✅ OK (80 buku)';
+          document.getElementById('systemStatus').style.color = '#48bb78';
+          log(`Status: OK - Sistem memiliki ${books.length} buku`, 'success');
+        } else {
+          document.getElementById('systemStatus').textContent = `⚠️ Perlu Reset (${books.length} buku)`;
+          document.getElementById('systemStatus').style.color = '#f56565';
+          log(`Status: WARNING - Sistem memiliki ${books.length} buku, seharusnya 80`, 'warning');
+        }
+
+        log(`Peminjaman aktif: ${loans.filter(l => l.status === 'dipinjam' || l.status === 'terlambat').length}`, 'info');
+        log(`User terdaftar: ${users.length}`, 'info');
+        log('Pemeriksaan selesai!', 'success');
+
+      } catch (error) {
+        log('Error: ' + error.message, 'error');
+        document.getElementById('systemStatus').textContent = '❌ Error';
+      }
+    }
+
+    function resetTo80Books() {
+      if (!confirm('Reset sistem ke 80 buku default?\n\nData peminjaman dan user akan tetap ada.')) {
+        return;
+      }
+
+      log('Memulai reset ke 80 buku...', 'info');
+
+      try {
+        // Hapus hanya data buku
+        localStorage.removeItem(STORAGE_BOOKS);
+        localStorage.removeItem(STORAGE_BOOKS + '_timestamp');
+        log('Data buku lama dihapus', 'success');
+
+        // Reload halaman untuk trigger loadBooks()
+        log('Memuat ulang data...', 'info');
+        
+        setTimeout(() => {
+          log('✅ Reset selesai! Silakan cek status atau buka Admin/User', 'success');
+          log('⚠️ PENTING: Tekan Ctrl+F5 di halaman Admin dan User untuk clear cache!', 'warning');
+          checkStatus();
+        }, 500);
+
+      } catch (error) {
+        log('Error saat reset: ' + error.message, 'error');
+      }
+    }
+
+    function clearAllData() {
+      if (!confirm('⚠️ PERINGATAN!\n\nIni akan menghapus SEMUA data:\n- Semua buku\n- Semua peminjaman\n- Semua user\n\nApakah Anda yakin?')) {
+        return;
+      }
+
+      if (!confirm('Konfirmasi sekali lagi: Hapus SEMUA data?')) {
+        return;
+      }
+
+      log('Menghapus semua data...', 'warning');
+
+      try {
+        // Hapus semua data perpustakaan
+        localStorage.removeItem(STORAGE_BOOKS);
+        localStorage.removeItem(STORAGE_LOANS);
+        localStorage.removeItem(STORAGE_USERS);
+        localStorage.removeItem(STORAGE_BOOKS + '_timestamp');
+        localStorage.removeItem(STORAGE_LOANS + '_timestamp');
+        localStorage.removeItem(STORAGE_USERS + '_timestamp');
+        localStorage.removeItem('currentUser');
+
+        log('✅ Semua data berhasil dihapus!', 'success');
+        log('Sistem akan reset ke 80 buku default saat Admin/User dibuka', 'info');
+        log('⚠️ PENTING: Tekan Ctrl+F5 di halaman Admin dan User untuk clear cache!', 'warning');
+
+        setTimeout(() => {
+          checkStatus();
+        }, 500);
+
+      } catch (error) {
+        log('Error saat menghapus data: ' + error.message, 'error');
+      }
+    }
+
+    // Auto-check status on load
+    window.addEventListener('load', () => {
+      log('🚀 Reset System Tool loaded', 'success');
+      checkStatus();
+    });
+  </script>
+</body>
+</html>
